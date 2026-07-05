@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
+import { authCallbackUrl } from "@/lib/app-url";
 import { createClient } from "@/lib/supabase/client";
 
 const inputClassName =
@@ -115,7 +116,7 @@ export function SignUpForm({
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
+          emailRedirectTo: authCallbackUrl(next, window.location.origin),
         },
       });
       if (signUpError) throw signUpError;
