@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: skyvault-postgres
+    restart: unless-stopped
+    # Local dev only — use Supabase DATABASE_URL in production (see scripts/supabase-postgres.md)
+    environment:
+      POSTGRES_USER: skyvault
+      POSTGRES_PASSWORD: skyvault_dev
+      POSTGRES_DB: skyvault
+    ports:
+      - "5432:5432"
+    volumes:
+      - skyvault_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skyvault -d skyvault"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  skyvault_pgdata:
